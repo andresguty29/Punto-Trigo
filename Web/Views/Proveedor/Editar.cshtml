@@ -22,7 +22,7 @@
 
     <div class="mf-group">
         <label asp-for="Identificacion_Proveedor" class="mf-label">Identificación (cédula física o jurídica)</label>
-        <input asp-for="Identificacion_Proveedor" class="mf-input" />
+        <input asp-for="Identificacion_Proveedor" class="mf-input" inputmode="numeric" oninput="this.value = this.value.replace(/\D/g, '')" />
         <span asp-validation-for="Identificacion_Proveedor" class="mf-error"></span>
     </div>
 

@@ -139,6 +139,10 @@ body {
     justify-content: center;
 }
 
+.notif-badge[hidden] {
+    display: none;
+}
+
 .notif-dropdown,
 .avatar-dropdown {
     display: none;
@@ -856,6 +860,58 @@ body {
     border-top: 4px solid var(--pt-gold-500);
     background: var(--pt-white);
     box-shadow: var(--pt-shadow-md);
+}
+
+/* Alerta de venta confirmada */
+.exito-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    align-items: center;
+    justify-content: center;
+    background: rgba(7, 35, 70, 0.42);
+}
+
+.exito-overlay.show {
+    display: flex;
+}
+
+.exito-box {
+    width: min(360px, 92vw);
+    border-radius: 14px;
+    padding: 30px;
+    text-align: center;
+    background: var(--pt-white);
+    box-shadow: var(--pt-shadow-md);
+}
+
+.exito-box h3 {
+    margin: 16px 0 6px;
+    font-size: 1.4rem;
+    color: var(--pt-blue-900);
+}
+
+.exito-box p {
+    margin: 0 0 20px;
+    color: var(--pt-ink-soft);
+}
+
+.exito-check {
+    width: 96px;
+    height: 96px;
+    fill: none;
+}
+
+.exito-check circle {
+    fill: #1e9e5a;
+}
+
+.exito-check path {
+    stroke: #fff;
+    stroke-width: 5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
 .confirm-msg {

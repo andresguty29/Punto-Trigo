@@ -38,7 +38,7 @@
 
     <div class="mf-group">
         <label asp-for="Cantidad_Diaria" class="mf-label">Cantidad diaria</label>
-        <input asp-for="Cantidad_Diaria" class="mf-input" type="number" step="1" min="1" required />
+        <input asp-for="Cantidad_Diaria" class="mf-input" type="number" step="1" min="1" max="10000" required />
         <span asp-validation-for="Cantidad_Diaria" class="mf-error"></span>
     </div>
 

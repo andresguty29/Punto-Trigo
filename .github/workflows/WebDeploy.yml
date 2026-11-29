@@ -1,7 +1,7 @@
 name: Build and Deploy Web
 
 env:
-  AZURE_WEBAPP_NAME: PuntoTrigoFront        # Cambia esto al nombre real de tu App Service para el frontend
+  AZURE_WEBAPP_NAME: PuntoTrigo
   AZURE_WEBAPP_PACKAGE_PATH: './Web'
   DOTNET_VERSION: '8.0'
 

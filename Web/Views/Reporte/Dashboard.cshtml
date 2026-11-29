@@ -148,7 +148,7 @@
             <div id="reporteTooltip" class="reporte-tooltip" style="display:none;"></div>
         </div>
 
-        <table class="data-table" style="margin-top:18px;">
+        <table class="data-table" data-paginar style="margin-top:18px;">
             <thead>
                 <tr><th>Fecha</th><th>Ingresos</th><th>Egresos</th><th>Utilidad</th></tr>
             </thead>
@@ -179,5 +179,6 @@
         bar.addEventListener('mouseleave', () => { tooltip.style.display = 'none'; });
     });
 </script>
+<script src="~/js/paginacion.js" asp-append-version="true"></script>
 </body>
 </html>

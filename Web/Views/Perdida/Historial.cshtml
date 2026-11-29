@@ -43,7 +43,7 @@
     }
     else
     {
-        <table class="data-table">
+        <table class="data-table" data-paginar>
             <thead>
                 <tr><th>Insumo</th><th>Cantidad del lote</th><th>Stock actual</th><th>Vencimiento</th><th>Costo unitario</th><th>Pérdida estimada</th><th>Acciones</th></tr>
             </thead>
@@ -103,5 +103,6 @@
         formPendiente = null;
     });
 </script>
+<script src="~/js/paginacion.js" asp-append-version="true"></script>
 </body>
 </html>

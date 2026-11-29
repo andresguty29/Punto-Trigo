@@ -28,7 +28,7 @@ namespace Web.Controllers
             ViewBag.FechaInicio = fechaInicio;
             ViewBag.FechaFin = fechaFin;
             ViewBag.MontoMinimo = montoMinimo;
-            ViewBag.ErrorApi = error;
+            ViewBag.ErrorApi = error ?? TempData["CompraError"] as string;
 
             return View(compras);
         }
@@ -70,7 +70,11 @@ namespace Web.Controllers
         [HttpPost]
         public async Task<IActionResult> Anular(Guid id)
         {
-            await _compraService.Anular(id);
+            var (ok, error) = await _compraService.Anular(id);
+
+            if (!ok)
+                TempData["CompraError"] = error ?? "No se pudo anular la compra.";
+
             return RedirectToAction(nameof(Historial));
         }
 

@@ -7,7 +7,7 @@ namespace Abstracciones.Modelos.Proveedor
         public class ProveedorBase
         {
             [Required(ErrorMessage = "La identificación es requerida")]
-            [StringLength(20, MinimumLength = 9, ErrorMessage = "La identificación debe tener entre 9 y 20 caracteres")]
+            [StringLength(10, MinimumLength = 9, ErrorMessage = "La identificación debe tener 9 dígitos (física) o 10 (jurídica)")]
             [RegularExpression(@"^\d+$", ErrorMessage = "La identificación solo debe contener números")]
             public string? Identificacion_Proveedor { get; set; }
 

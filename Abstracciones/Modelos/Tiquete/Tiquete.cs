@@ -36,7 +36,6 @@ namespace Abstracciones.Modelos.Tiquete
             [MinLength(1, ErrorMessage = "Debe incluir al menos un producto")]
             public List<DetalleTiqueteRequest> Detalles { get; set; } = [];
 
-            // Solo para pruebas: fuerza que la simulacion de envio a Hacienda falle
             public bool SimularFallo { get; set; } = false;
         }
 

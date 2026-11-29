@@ -19,6 +19,8 @@ namespace Flujo
             if (compra.Categoria == "Otro" && string.IsNullOrWhiteSpace(compra.Descripcion_Adicional))
                 throw new InvalidOperationException("Debe indicar una descripcion adicional para la categoria 'Otro'.");
 
+            ValidarMontos(compra);
+
             try
             {
                 return await _compraDA.Agregar(compra);
@@ -33,9 +35,28 @@ namespace Flujo
             }
         }
 
-        public Task<Guid> Anular(Guid Id)
+        // Con todos los costos indicados, la suma del detalle debe ser igual al total.
+        // Si falta algun costo, los indicados no pueden superar el total.
+        private static void ValidarMontos(CompraRequest compra)
         {
-            return _compraDA.Anular(Id);
+            var sumaDetalle = Math.Round(compra.Detalles.Sum(d => d.Cantidad * (d.Costo_Unitario ?? 0)), 2);
+            var todosConCosto = compra.Detalles.Count > 0 && compra.Detalles.All(d => d.Costo_Unitario.HasValue);
+
+            if (sumaDetalle > compra.Monto_Total || (todosConCosto && sumaDetalle != compra.Monto_Total))
+                throw new InvalidOperationException(
+                    $"El monto total ({compra.Monto_Total:N2}) no coincide con la suma del detalle ({sumaDetalle:N2}).");
+        }
+
+        public async Task<Guid> Anular(Guid Id)
+        {
+            try
+            {
+                return await _compraDA.Anular(Id);
+            }
+            catch (SqlException ex) when (ex.Number == 50000)
+            {
+                throw new InvalidOperationException(ex.Message);
+            }
         }
 
         public Task<Guid> Reclasificar(Guid Id, ReclasificarCompraRequest reclasificacion)

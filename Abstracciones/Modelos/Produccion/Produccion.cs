@@ -12,7 +12,7 @@ namespace Abstracciones.Modelos.Produccion
             [Required(ErrorMessage = "El producto es requerido")]
             public Guid Id_Producto { get; set; }
 
-            [Range(1, 999999, ErrorMessage = "La cantidad diaria debe ser un numero entero mayor a 0")]
+            [Range(1, 10000, ErrorMessage = "La cantidad diaria debe ser un numero entero entre 1 y 10000")]
             public int Cantidad_Diaria { get; set; }
         }
 

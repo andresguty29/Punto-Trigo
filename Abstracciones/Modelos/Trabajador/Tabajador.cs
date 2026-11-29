@@ -9,7 +9,7 @@ namespace Abstracciones.Modelos.Trabajador
         public class TrabajadorBase
         {
             [Required(ErrorMessage = "La cédula es requerida")]
-            [StringLength(20, MinimumLength = 9, ErrorMessage = "La cédula debe tener entre 9 y 20 caracteres")]
+            [StringLength(9, MinimumLength = 9, ErrorMessage = "La cédula debe tener 9 dígitos")]
             [RegularExpression(@"^\d+$", ErrorMessage = "La cédula solo debe contener números")]
             public string? Cedula { get; set; }
 

@@ -29,6 +29,7 @@ namespace Web.Controllers
         }
 
         [HttpGet]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Crear(bool modal = false)
         {
             await CargarCombos();
@@ -37,6 +38,7 @@ namespace Web.Controllers
         }
 
         [HttpPost]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Crear(AsignacionRequest asignacion, bool modal = false)
         {
             var (ok, error) = await _produccionService.AgregarAsignacion(asignacion);
@@ -63,6 +65,7 @@ namespace Web.Controllers
         }
 
         [HttpGet]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Editar(Guid id, bool modal = false)
         {
             var asignacion = await _produccionService.ObtenerAsignacion(id);
@@ -88,6 +91,7 @@ namespace Web.Controllers
         }
 
         [HttpPost]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Editar(Guid id, AsignacionRequest asignacion, bool modal = false)
         {
             var (ok, error) = await _produccionService.EditarAsignacion(id, asignacion);
@@ -113,12 +117,14 @@ namespace Web.Controllers
             return RedirectToAction("Index", "Home");
         }
 
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Eliminar(Guid id)
         {
             await _produccionService.EliminarAsignacion(id);
             return RedirectToAction("Index", "Home");
         }
 
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Activar(Guid id)
         {
             await _produccionService.ActivarAsignacion(id);
@@ -126,6 +132,7 @@ namespace Web.Controllers
         }
 
         [HttpGet]
+        [Authorize(Roles = "Panadero")]
         public async Task<IActionResult> MiLista()
         {
             var idClaim = User.FindFirst("Id_Trabajador")?.Value;
@@ -145,10 +152,24 @@ namespace Web.Controllers
         }
 
         [HttpPost]
+        [Authorize(Roles = "Panadero")]
         public async Task<IActionResult> Realizar(Guid id)
         {
             var asignacion = await _produccionService.ObtenerAsignacion(id);
             if (asignacion == null) return NotFound();
+
+            // Un panadero solo puede completar sus propias asignaciones, y una sola vez
+            if (!Guid.TryParse(User.FindFirst("Id_Trabajador")?.Value, out var idTrabajador))
+                return Forbid();
+
+            var pendiente = (await _produccionService.ObtenerListaDiaria(idTrabajador))
+                .Any(a => a.Id_Asignacion == id && !a.Realizado);
+
+            if (!pendiente)
+            {
+                TempData["ProduccionError"] = "Esta produccion no esta pendiente en tu lista de hoy.";
+                return RedirectToAction(nameof(MiLista));
+            }
 
             var materiales = await _produccionService.ObtenerMateriales(id);
 

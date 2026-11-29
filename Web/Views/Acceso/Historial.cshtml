@@ -68,7 +68,7 @@
     }
     else
     {
-        <table class="data-table" id="tablaAccesos">
+        <table class="data-table" data-paginar id="tablaAccesos">
             <thead>
                 <tr>
                     <th class="th-sort" data-key="usuario">Usuario ⇅</th>
@@ -127,5 +127,6 @@
         });
     });
 </script>
+<script src="~/js/paginacion.js" asp-append-version="true"></script>
 </body>
 </html>

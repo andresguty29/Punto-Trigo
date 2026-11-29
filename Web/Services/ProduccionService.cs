@@ -1,5 +1,6 @@
 using System.Net;
 using System.Net.Http.Json;
+using System.Text.Json;
 using static Abstracciones.Modelos.Produccion.Produccion;
 
 namespace Web.Services
@@ -50,14 +51,35 @@ namespace Web.Services
         {
             var response = await _httpClient.PostAsJsonAsync("api/Produccion/asignaciones", asignacion);
             if (response.IsSuccessStatusCode) return (true, null);
-            return (false, await response.Content.ReadAsStringAsync());
+            return (false, await LeerMensajeError(response));
         }
 
         public async Task<(bool ok, string? error)> EditarAsignacion(Guid id, AsignacionRequest asignacion)
         {
             var response = await _httpClient.PutAsJsonAsync($"api/Produccion/asignaciones/{id}", asignacion);
             if (response.IsSuccessStatusCode) return (true, null);
-            return (false, await response.Content.ReadAsStringAsync());
+            return (false, await LeerMensajeError(response));
+        }
+
+        // Convierte la respuesta de error de la API en un texto para el usuario.
+        // Si no se reconoce, devuelve null y el controlador muestra un mensaje generico.
+        private static async Task<string?> LeerMensajeError(HttpResponseMessage respuesta)
+        {
+            try
+            {
+                var cuerpo = await respuesta.Content.ReadFromJsonAsync<JsonElement>();
+
+                if (cuerpo.TryGetProperty("mensaje", out var mensaje))
+                    return mensaje.GetString();
+
+                if (cuerpo.TryGetProperty("errors", out var errores))
+                    return string.Join(" ", errores.EnumerateObject()
+                        .SelectMany(campo => campo.Value.EnumerateArray())
+                        .Select(e => e.GetString()));
+
+                return null;
+            }
+            catch { return null; }
         }
 
         public async Task<bool> EliminarAsignacion(Guid id)

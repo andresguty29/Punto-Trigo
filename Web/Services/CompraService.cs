@@ -51,10 +51,11 @@ namespace Web.Services
             return (false, await LeerMensajeError(respuesta));
         }
 
-        public async Task<bool> Anular(Guid id)
+        public async Task<(bool ok, string? error)> Anular(Guid id)
         {
             var respuesta = await _httpClient.PatchAsync($"api/Compra/{id}/anular", null);
-            return respuesta.IsSuccessStatusCode;
+            if (respuesta.IsSuccessStatusCode) return (true, null);
+            return (false, await LeerMensajeError(respuesta));
         }
 
         public async Task<(bool ok, string? error)> Reclasificar(Guid id, ReclasificarCompraRequest reclasificacion)

@@ -35,8 +35,15 @@ namespace API.Controllers
         [HttpPatch("{Id}/anular")]
         public async Task<IActionResult> Anular(Guid Id)
         {
-            await _compraFlujo.Anular(Id);
-            return NoContent();
+            try
+            {
+                await _compraFlujo.Anular(Id);
+                return NoContent();
+            }
+            catch (InvalidOperationException ex)
+            {
+                return Conflict(new { mensaje = ex.Message });
+            }
         }
 
         [HttpPatch("{Id}/reclasificar")]

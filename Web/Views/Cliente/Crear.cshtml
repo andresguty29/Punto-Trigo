@@ -20,7 +20,7 @@
 
     <div class="mf-group">
         <label asp-for="Cedula" class="mf-label">Cédula</label>
-        <input asp-for="Cedula" class="mf-input" />
+        <input asp-for="Cedula" class="mf-input" inputmode="numeric" oninput="this.value = this.value.replace(/\D/g, '')" />
         <span asp-validation-for="Cedula" class="mf-error"></span>
     </div>
 

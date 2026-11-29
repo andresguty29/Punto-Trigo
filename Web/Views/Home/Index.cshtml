@@ -179,7 +179,7 @@
                 <div class="mf-group">
                     <label class="mf-label">Cédula del cliente <span style="font-weight:400;text-transform:none;">(opcional — vacío = Receptor Genérico)</span></label>
                     <div style="display:flex; gap:8px;">
-                        <input type="text" id="cartCedulaInput" class="mf-input" placeholder="Cédula" />
+                        <input type="text" id="cartCedulaInput" class="mf-input" placeholder="Cédula" maxlength="9" inputmode="numeric" />
                         <button type="button" id="cartBuscarClienteBtn" class="mf-btn mf-btn-secondary">Buscar</button>
                     </div>
                     <div id="cartClienteResultado" style="margin-top:6px; font-size:0.85rem;"></div>
@@ -200,6 +200,18 @@
         </div>
     </div>
 
+    <div class="exito-overlay" id="ventaExitosa" role="alertdialog" aria-modal="true" aria-labelledby="ventaExitosaTitulo">
+        <div class="exito-box">
+            <svg class="exito-check" viewBox="0 0 52 52" aria-hidden="true">
+                <circle cx="26" cy="26" r="25" />
+                <path d="M15 27l7 7 15-15" />
+            </svg>
+            <h3 id="ventaExitosaTitulo">Compra confirmada</h3>
+            <p id="ventaExitosaDetalle"></p>
+            <button type="button" id="ventaExitosaAceptar" class="mf-btn mf-btn-primary">Aceptar</button>
+        </div>
+    </div>
+
     <div id="toast" class="toast" role="alert" aria-live="polite"></div>
 
     <div class="confirm-overlay" id="confirmOverlay">
@@ -215,6 +227,15 @@
     <script id="dashboard-data" type="application/json">
         @Html.Raw(payload)
     </script>
-    <script src="~/js/dashboard.js"></script>
+    @* El orden importa: los archivos comparten el ambito global e inicio.js arranca la pantalla *@
+    <script src="~/js/dashboard/notificaciones.js" asp-append-version="true"></script>
+    <script src="~/js/dashboard/estado.js" asp-append-version="true"></script>
+    <script src="~/js/dashboard/ui.js" asp-append-version="true"></script>
+    <script src="~/js/dashboard/tabla.js" asp-append-version="true"></script>
+    <script src="~/js/dashboard/productos-cajero.js" asp-append-version="true"></script>
+    <script src="~/js/dashboard/carrito.js" asp-append-version="true"></script>
+    <script src="~/js/dashboard/modulos.js" asp-append-version="true"></script>
+    <script src="~/js/dashboard/bienvenida.js" asp-append-version="true"></script>
+    <script src="~/js/dashboard/inicio.js" asp-append-version="true"></script>
 </body>
 </html>
