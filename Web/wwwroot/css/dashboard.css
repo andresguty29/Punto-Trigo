@@ -931,8 +931,11 @@ body {
 
 .stock-alert-panel {
     position: absolute;
-    top: 16px;
+    top: 10px;
+    bottom: 10px;
     right: 16px;
+    display: flex;
+    flex-direction: column;
     max-width: 270px;
     border-radius: 10px;
     border: 1px solid rgba(205, 159, 66, 0.45);
@@ -954,6 +957,9 @@ body {
     display: flex;
     flex-direction: column;
     gap: 5px;
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 6px;
 }
 
 .stock-alert-row {
@@ -998,6 +1004,7 @@ body {
         position: static;
         margin-top: 14px;
         max-width: 100%;
+        max-height: 180px;
     }
 }
 

@@ -158,7 +158,7 @@ function renderStockAlerts(data) {
     panel.id = 'stockAlertPanel';
     panel.className = 'stock-alert-panel';
     panel.innerHTML = `
-        <div class="stock-alert-title">Stock bajo minimo</div>
+        <div class="stock-alert-title">Stock bajo minimo (${bajoMinimo.length})</div>
         <div class="stock-alert-body">${rows}</div>
     `;
 
