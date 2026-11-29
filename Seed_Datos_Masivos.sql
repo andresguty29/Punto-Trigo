@@ -77,6 +77,14 @@ WHERE NOT EXISTS (
 
 PRINT CONCAT('Productos agregados: ', @@ROWCOUNT);
 
+-- Ilustracion segun el tipo de producto (primera palabra del nombre).
+-- Los archivos estan en Web/wwwroot/images/productos/muestra.
+-- No reemplaza las imagenes que se hayan subido desde el sistema.
+UPDATE dbo.Producto_TB
+SET Imagen_Path = CONCAT('/images/productos/muestra/',
+                         LOWER(LEFT(Nombre_Producto, CHARINDEX(' ', Nombre_Producto + ' ') - 1)), '.svg')
+WHERE Codigo LIKE 'MAS-%' AND Imagen_Path IS NULL;
+
 -- ═══════════════════════════════════════════════════════
 -- INVENTARIO (25 insumos x 6 presentaciones = 150)
 -- ═══════════════════════════════════════════════════════
