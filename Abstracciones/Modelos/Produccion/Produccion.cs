@@ -4,7 +4,7 @@ namespace Abstracciones.Modelos.Produccion
 {
     public class Produccion
     {
-        public class AsignacionBase
+        public class AsignacionBase : IValidatableObject
         {
             [Required(ErrorMessage = "El trabajador es requerido")]
             public Guid Id_Trabajador { get; set; }
@@ -14,6 +14,16 @@ namespace Abstracciones.Modelos.Produccion
 
             [Range(1, 10000, ErrorMessage = "La cantidad diaria debe ser un numero entero entre 1 y 10000")]
             public int Cantidad_Diaria { get; set; }
+
+            // [Required] no detecta un Guid vacio, por eso se valida aqui
+            public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
+            {
+                if (Id_Trabajador == Guid.Empty)
+                    yield return new ValidationResult("El trabajador es requerido", [nameof(Id_Trabajador)]);
+
+                if (Id_Producto == Guid.Empty)
+                    yield return new ValidationResult("El producto es requerido", [nameof(Id_Producto)]);
+            }
         }
 
         public class AsignacionRequest : AsignacionBase

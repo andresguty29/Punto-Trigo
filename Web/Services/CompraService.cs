@@ -1,5 +1,6 @@
 using System.Net;
 using System.Net.Http.Json;
+using System.Text.Json;
 using static Abstracciones.Modelos.Compra.Compra;
 
 namespace Web.Services
@@ -65,12 +66,22 @@ namespace Web.Services
             return (false, await LeerMensajeError(respuesta));
         }
 
+        // Convierte la respuesta de error de la API en un texto para el usuario
         private static async Task<string?> LeerMensajeError(HttpResponseMessage respuesta)
         {
             try
             {
-                var body = await respuesta.Content.ReadFromJsonAsync<Dictionary<string, string>>();
-                return body?.GetValueOrDefault("mensaje");
+                var cuerpo = await respuesta.Content.ReadFromJsonAsync<JsonElement>();
+
+                if (cuerpo.TryGetProperty("mensaje", out var mensaje))
+                    return mensaje.GetString();
+
+                if (cuerpo.TryGetProperty("errors", out var errores))
+                    return string.Join(" ", errores.EnumerateObject()
+                        .SelectMany(campo => campo.Value.EnumerateArray())
+                        .Select(e => e.GetString()));
+
+                return null;
             }
             catch { return null; }
         }

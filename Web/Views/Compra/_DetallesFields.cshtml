@@ -53,6 +53,8 @@
         }
     </div>
 
+    <div id="errorDetalles" class="mf-error-banner" style="display:none;">Debe agregar al menos un insumo a la compra.</div>
+
     <button type="button" id="btnAgregarDetalle" class="mf-btn mf-btn-secondary">+ Agregar insumo</button>
 </div>
 
@@ -128,6 +130,17 @@
             rowsContainer.appendChild(fila);
             bindFila(fila);
             detalleIndex++;
+            errorDetalles.style.display = 'none';
+        });
+
+        // No se permite guardar una compra sin insumos
+        const errorDetalles = document.getElementById('errorDetalles');
+        rowsContainer.closest('form').addEventListener('submit', function (e) {
+            if (rowsContainer.querySelector('.detalle-row')) return;
+
+            e.preventDefault();
+            errorDetalles.style.display = 'block';
+            errorDetalles.scrollIntoView({ block: 'nearest' });
         });
     })();
 </script>

@@ -57,6 +57,7 @@ namespace Abstracciones.Modelos.Compra
         public class CompraRequest : CompraBase
         {
             public Guid Id_Compra { get; set; }
+            [MinLength(1, ErrorMessage = "Debe agregar al menos un insumo a la compra")]
             public List<DetalleCompraRequest> Detalles { get; set; } = [];
         }
 

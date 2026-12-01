@@ -80,8 +80,7 @@
                                 <button type="button" class="mf-btn mf-btn-secondary btn-reclasificar" data-id="@compra.Id_Compra">Reclasificar</button>
                                 @if (compra.Id_Estado == 1)
                                 {
-                                    <form asp-action="Anular" asp-route-id="@compra.Id_Compra" method="post" style="display:inline;"
-                                          onsubmit="return confirm('¿Deseas anular esta compra? Se revertirá el stock agregado.');">
+                                    <form asp-action="Anular" asp-route-id="@compra.Id_Compra" method="post" class="form-anular" style="display:inline;">
                                         <button type="submit" class="mf-btn mf-btn-danger">Anular</button>
                                     </form>
                                 }
@@ -103,7 +102,39 @@
         </div>
     </div>
 
+    <div class="confirm-overlay" id="confirmOverlay">
+        <div class="confirm-box">
+            <p class="confirm-msg">¿Deseas anular esta compra? Se revertirá el stock agregado.</p>
+            <div class="confirm-actions">
+                <button type="button" class="mf-btn mf-btn-danger" id="confirmOk">Sí, anular</button>
+                <button type="button" class="mf-btn mf-btn-secondary" id="confirmCancel">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
     <script>
+        // Confirmacion con el estilo del sistema antes de anular una compra
+        let formularioAnular = null;
+        const confirmacion = document.getElementById('confirmOverlay');
+
+        document.querySelectorAll('.form-anular').forEach(form => {
+            form.addEventListener('submit', e => {
+                e.preventDefault();
+                formularioAnular = form;
+                confirmacion.classList.add('show');
+            });
+        });
+
+        document.getElementById('confirmOk').addEventListener('click', () => {
+            confirmacion.classList.remove('show');
+            formularioAnular?.submit();
+        });
+
+        document.getElementById('confirmCancel').addEventListener('click', () => {
+            confirmacion.classList.remove('show');
+            formularioAnular = null;
+        });
+
         function openModal(title, url) {
             const frame = document.getElementById('crudModalFrame');
             document.getElementById('crudModalTitle').textContent = title;

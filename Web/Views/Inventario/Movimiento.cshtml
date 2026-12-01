@@ -47,7 +47,9 @@
 
     <div class="mf-group">
         <label asp-for="Motivo" class="mf-label">Motivo <span style="font-weight:400;text-transform:none;">(opcional)</span></label>
-        <input asp-for="Motivo" class="mf-input" placeholder="Ej: Compra semanal, uso en producción..." />
+        <input asp-for="Motivo" class="mf-input" maxlength="200" placeholder="Ej: Compra semanal, uso en producción..." />
+        <small id="contadorMotivo" style="display:block; text-align:right; color:var(--pt-ink-soft);"></small>
+        <span asp-validation-for="Motivo" class="mf-error"></span>
     </div>
 
     <div class="mf-group">
@@ -88,5 +90,12 @@
         }
         document.querySelector('[name="Tipo"]').addEventListener('change', actualizarCamposMovimiento);
         actualizarCamposMovimiento();
+
+        const motivo = document.querySelector('[name="Motivo"]');
+        function actualizarContadorMotivo() {
+            document.getElementById('contadorMotivo').textContent = `${motivo.value.length}/${motivo.maxLength}`;
+        }
+        motivo.addEventListener('input', actualizarContadorMotivo);
+        actualizarContadorMotivo();
     </script>
 }
